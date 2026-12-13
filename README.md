@@ -2,10 +2,10 @@
 
 **A local, model-agnostic flight recorder + policy guardrail for AI coding agents.**
 
-Warden gives you one place to see *everything* your AI coding agents did across
-your machine — Claude Code, OpenAI Codex, and more — and a safety floor that stops
-the handful of actions you'd never want an agent to take. Everything runs locally;
-nothing leaves your machine.
+Search recorded prompts and tool calls from Claude Code and OpenAI Codex
+in one local SQLite timeline. Coverage depends on the logs those tools write.
+Optional Claude Code hooks can ask for confirmation or deny matching calls.
+The hooks fail open on errors.
 
 > Status: a personal / open-source project, not a commercial product. It's honest
 > about what it is (a guardrail + audit trail) and what it isn't (a sandbox). See
@@ -44,7 +44,7 @@ write to disk into one queryable SQLite timeline:
 - `warden stats` — totals: tool usage, tokens, errors, sessions
 - `warden search "…"` / `warden show <id>` — full-text search + full output of any call
 
-It never writes to the agents' own files, so it can't break or slow them down.
+Ingest reads the agents' logs without modifying them.
 
 **2. Policy guardrail (live, Claude Code).** Hooks into Claude Code so that *before*
 a tool runs, Warden can:
@@ -68,18 +68,25 @@ error exits cleanly — so a hook bug never blocks a tool.
 Requires Python 3.10+. Stdlib only — no dependencies.
 
 ```bash
-git clone <this repo> ~/warden
-cd ~/warden
+git clone https://github.com/Therealdk8890/warden.git
+cd warden
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+warden --version
+```
 
-# Option A: proper install (adds a `warden` console script)
-pip install -e .
+To index existing sessions locally, run the following commands. The index
+can contain sensitive prompts and tool output. Keep it private.
 
-# Option B: zero-install — put the launcher on your PATH
-ln -sf "$PWD/bin/warden" ~/.local/bin/warden    # ~/.local/bin must be on PATH
-
-warden ingest        # build the store from your existing agent logs
+```bash
+warden ingest
+warden stats
 warden timeline --since today
 ```
+
+If today's timeline is empty, check `warden stats` for older sessions.
+These commands leave live hooks disabled.
 
 Read commands auto-run a fast incremental ingest first (unchanged files skipped);
 pass `--no-sync` to skip it. `--since` accepts `today | yesterday | YYYY-MM-DD | 7d | 12h`.
