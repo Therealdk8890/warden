@@ -407,7 +407,7 @@ def cmd_install_hooks(store: Store, args) -> int:
     print("Guardrail, not a sandbox: it reliably catches naive/accidental destructive")
     print("and credential/self-tamper actions and flags injection; it is not airtight")
     print("against a determined adversarial agent. Fail-open: a hook error never blocks a tool.")
-    print(f"Undo any time:  warden uninstall-hooks"
+    print("Undo any time:  warden uninstall-hooks"
           + (f" --project {args.project}" if getattr(args, 'project', None) else ""))
     return 0
 

@@ -7,7 +7,6 @@ skipped via mtime+size), so re-running is cheap and safe.
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 from dataclasses import dataclass
 

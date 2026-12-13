@@ -40,7 +40,7 @@ MAX_RESULT_SCAN = 60000   # injection scan budget (head + tail)
 # invisible/format chars and surface single-layer base64 so matching sees them.
 # --------------------------------------------------------------------------- #
 _ZERO_WIDTH = re.compile(
-    "[­​-‏‪-‮⁠-⁤﻿\U000e0000-\U000e007f]")
+    "[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U000e0000-\U000e007f]")
 _B64 = re.compile(r"[A-Za-z0-9+/]{16,}={0,2}")
 
 
